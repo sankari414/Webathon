@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Menu | The Grand Bistro</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Inter:wght@300;400&display=swap"
+        rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF7;
+        }
+
+        h1,
+        h2,
+        h3 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        .text-gold {
+            color: #C5A059;
+        }
+
+        .bg-wood {
+            background-color: #2C1B14;
+        }
+
+        .text-wood {
+            color: #2C1B14;
+        }
+    </style>
+</head>
+
+<body class="text-stone-800">
+
+    <nav class="sticky top-0 z-50 bg-white/95 backdrop-blur-sm border-b border-gold/30">
+        <div class="max-w-7xl mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-serif tracking-widest uppercase text-gold">
+                The Grand Bistro
+            </div>
+
+            <div class="hidden md:flex space-x-8 items-center font-bold text-stone-500">
+                <a href="index.html" class="hover:text-wood transition">Home</a>
+                <a href="menu.html" class="hover:text-wood transition">Menu</a>
+                <a href="gallery.html" class="hover:text-wood transition">Gallery</a>
+
+                <a href="reservations.html"
+                    class="bg-gold text-white px-5 py-2 hover:bg-wood transition duration-300 text-sm uppercase tracking-tighter">
+                    Reservations
+                </a>
+            </div>
+        </div>
+    </nav>
+
+    <main class="max-w-5xl mx-auto py-16 px-6">
+        <h1 class="text-5xl text-wood text-center mb-16">Culinary Selections</h1>
+
+        <section class="mb-20">
+            <h2 class="text-4xl text-wood mb-10 border-b border-gold pb-4">Starters</h2>
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="bg-white p-4 shadow-lg border-b-4 border-gold">
+
+                    <img src="https://images.unsplash.com/photo-1547592180-85f17399088b?auto=format&fit=crop&w=600&q=80"
+                        alt="Gourmet Soup" class="w-full h-48 object-cover rounded mb-4">
+                    <h3 class="text-2xl">Soups</h3>
+                    <p class="text-gold font-bold mb-4">From ₹350</p>
+                    <button onclick="toggleDetails('soups-list')"
+                        class="w-full border border-wood py-2 hover:bg-wood hover:text-white transition">View
+                        Details</button>
+                    <div id="soups-list" class="hidden mt-4 space-y-2 text-sm italic text-stone-600 border-t pt-2">
+                        <p>• Wild Mushroom Velouté — ₹350</p>
+                        <p>• Roasted Tomato Basil — ₹400</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 shadow-lg border-b-4 border-gold">
+                    <img src="https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-48 object-cover rounded mb-4">
+                    <h3 class="text-2xl">Salads</h3>
+                    <p class="text-gold font-bold mb-4">From ₹450</p>
+                    <button onclick="toggleDetails('salad-list')"
+                        class="w-full border border-wood py-2 hover:bg-wood hover:text-white transition">View
+                        Details</button>
+                    <div id="salad-list" class="hidden mt-4 space-y-2 text-sm italic text-stone-600 border-t pt-2">
+                        <p>• Quinoa & Avocado — ₹450</p>
+                        <p>• Classic Caesar — ₹500</p>
+                    </div>
+                </div>
+                <div class="bg-white p-4 shadow-lg border-b-4 border-gold">
+                    <img src="https://images.unsplash.com/photo-1559847844-5315695dadae?auto=format&fit=crop&w=400&q=80"
+                        class="w-full h-48 object-cover rounded mb-4">
+                    <h3 class="text-2xl">Crispy Snacks</h3>
+                    <p class="text-gold font-bold mb-4">From ₹400</p>
+                    <button onclick="toggleDetails('snack-list')"
+                        class="w-full border border-wood py-2 hover:bg-wood hover:text-white transition">View
+                        Details</button>
+                    <div id="snack-list" class="hidden mt-4 space-y-2 text-sm italic text-stone-600 border-t pt-2">
+                        <p>• Truffle Parmesan Fries — ₹400</p>
+                        <p>• Tempura Vegetables — ₹500</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="mb-20">
+            <h2 class="text-4xl text-wood mb-10 text-center">Main Dishes</h2>
+            <div class="flex justify-center space-x-8 mb-8 text-xl font-serif">
+                <button onclick="showMain('breakfast')" class="text-wood border-b-2 border-gold pb-1">Breakfast</button>
+                <button onclick="showMain('lunch')" class="text-stone-400 hover:text-wood transition">Lunch</button>
+                <button onclick="showMain('dinner')" class="text-stone-400 hover:text-wood transition">Dinner</button>
+            </div>
+            <div id="main-display" class="bg-white p-10 shadow-xl rounded-lg text-center border-t-4 border-gold">
+                <p class="text-xl font-serif">Select a time to view our signature offerings.</p>
+            </div>
+        </section>
+
+        <section class="grid md:grid-cols-2 gap-12">
+            <div class="bg-wood text-white p-8 rounded-lg">
+                <h2 class="text-3xl text-gold mb-6">Desserts</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between border-b border-white/20 pb-2"><span>Dark Chocolate Fondant</span>
+                        <span>₹450</span>
+                    </div>
+                    <div class="flex justify-between"><span>Vanilla Bean Crème Brûlée</span> <span>₹500</span></div>
+                </div>
+            </div>
+            <div class="bg-wood text-white p-8 rounded-lg">
+                <h2 class="text-3xl text-gold mb-6">Drinks</h2>
+                <div class="space-y-4">
+                    <div class="flex justify-between border-b border-white/20 pb-2"><span>Signature Espresso
+                            Martini</span> <span>₹650</span></div>
+                    <div class="flex justify-between"><span>Vintage Cabernet Sauvignon</span> <span>₹900</span></div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script>
+        function toggleDetails(id) { document.getElementById(id).classList.toggle('hidden'); }
+        function showMain(time) {
+            const data = {
+                'breakfast': 'Eggs Benedict (₹550) | Smoked Salmon Bagel (₹650)',
+                'lunch': 'Grilled Sea Bass (₹950) | Truffle Risotto (₹850)',
+                'dinner': 'Wagyu Beef Tenderloin (₹1,800) | Duck Confit (₹1,400)'
+            };
+            document.getElementById('main-display').innerHTML = `<p class="text-2xl font-serif text-wood">${data[time]}</p>`;
+        }
+    </script>
+</body>
+
+</html>
